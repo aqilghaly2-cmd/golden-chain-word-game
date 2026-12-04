@@ -5,7 +5,7 @@
 // painting in feedback.js; this file wires them together with the sound engine.
 import { STARTER_WORDS } from './dictionary.js';
 import { streakMultiplier, validateWord } from './word-rules.js';
-import { nextLetter, renderChain, renderHud, renderLetters, showStartHint, showVerdict } from './feedback.js';
+import { nextLetter, renderChain, renderHud, renderLanterns, renderLetters, renderSky, showStartHint, showVerdict } from './feedback.js';
 
 /** A round lasts this long, in seconds. */
 export const ROUND_SECONDS = 90;
@@ -46,6 +46,7 @@ export function createChainGame(els, sound, seed = Math.floor(Math.random() * 42
     nextRotateAt: ROTATE_EVERY_SECONDS,
     bestWord: null,
     longestWord: '',
+    lanternLog: [],
     playing: false,
   };
   Object.defineProperty(state, 'multiplier', { get: () => streakMultiplier(state.streak) });
@@ -77,6 +78,7 @@ export function createChainGame(els, sound, seed = Math.floor(Math.random() * 42
     renderChain(els, state);
     renderHud(els, state);
     renderLetters(els, state);
+    renderSky(els, state);
   }
 
   /** Begin a fresh round: a random starter word, fresh letters, a full clock. */
@@ -89,6 +91,7 @@ export function createChainGame(els, sound, seed = Math.floor(Math.random() * 42
     state.bestStreak = 0;
     state.bestWord = null;
     state.longestWord = '';
+    state.lanternLog = [];
     state.timeLeft = ROUND_SECONDS;
     state.elapsed = 0;
     state.nextRotateAt = ROTATE_EVERY_SECONDS;
@@ -134,6 +137,7 @@ export function createChainGame(els, sound, seed = Math.floor(Math.random() * 42
     if (verdict.ok) {
       state.chain.push(verdict.word);
       state.used.add(verdict.word);
+      state.lanternLog.push({ word: verdict.word, golden: verdict.golden, dimmed: false });
       state.score += verdict.points;
       state.streak += 1;
       state.bestStreak = Math.max(state.bestStreak, state.streak);
@@ -146,6 +150,10 @@ export function createChainGame(els, sound, seed = Math.floor(Math.random() * 42
       els.input.value = '';
     } else {
       state.streak = 0;
+      // A rust word calls the rain: the newest lantern in the sky is doused and dims.
+      if (verdict.reason === 'rust' && state.lanternLog.length > 0) {
+        state.lanternLog[state.lanternLog.length - 1].dimmed = true;
+      }
       sound.reject();
       els.input.select();
     }
@@ -177,6 +185,7 @@ export function createChainGame(els, sound, seed = Math.floor(Math.random() * 42
     els.endStreak.textContent = `×${streakMultiplier(state.bestStreak)} (best streak ${state.bestStreak})`;
     renderChain({ chain: els.endChain }, state);
     showScreen('end');
+    renderLanterns(els.endSky, state.lanternLog, 148);
   }
 
   return {
@@ -200,6 +209,7 @@ export function createChainGame(els, sound, seed = Math.floor(Math.random() * 42
     stageRound(starter) {
       state.chain = [starter];
       state.used = new Set([starter]);
+      state.lanternLog = [];
       state.playing = true;
       showScreen('play');
       render();

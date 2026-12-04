@@ -9,7 +9,10 @@ An original word-chain game for desktop Chrome, built for make.fun's
 
 ## The game
 
-Ninety seconds. One chain of words. Two letters out to get you — and make you rich.
+A lantern-festival word game: ninety seconds to fill the dusk sky with light, one word at a time.
+Every word you link lights a paper lantern that floats up and stays glowing in the sky above the
+board; a golden-letter word lights a bigger golden lantern, and a rust-letter word calls a rain
+cloud that douses your newest lantern.
 
 - **CHAIN.** Each word you play must start with the last letter of the word before it:
   PLANET ➜ **T**IGER ➜ **R**ABBIT ➜ **T**URTLE…

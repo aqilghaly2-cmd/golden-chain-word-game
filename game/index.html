@@ -6,7 +6,19 @@
 <title>Golden Chain — the word-chain game with a golden letter and a rust letter</title>
 <link rel="stylesheet" href="./css/style.css">
 </head>
-<body>
+<body data-theme="festival-lampion">
+<div class="scene" aria-hidden="true">
+  <div class="scene-moon"></div>
+  <div class="scene-cloud cloud-a"></div>
+  <div class="scene-cloud cloud-b"></div>
+  <div class="scene-band scene-band-back"></div>
+  <div class="scene-band scene-band-front"></div>
+  <div class="scene-orb orb-a"></div>
+  <div class="scene-orb orb-b"></div>
+  <div class="scene-orb orb-c"></div>
+  <div class="scene-embers"></div>
+  <div class="scene-water"></div>
+</div>
 <main id="app">
 
   <!-- TITLE + HOW TO PLAY -->
@@ -15,19 +27,22 @@
       <div class="logo-chain">GOLDEN</div>
       <div class="logo-chain gold-text">CHAIN</div>
     </div>
-    <p class="tagline">Ninety seconds. One chain of words. Two letters out to get you — and make you rich.</p>
+    <p class="tagline">A lantern-festival word game: ninety seconds to fill the dusk sky with light, one word at a time.</p>
 
     <div class="panel howto">
       <h2>HOW TO PLAY</h2>
       <ol class="rules">
         <li><b>CHAIN.</b> Each word you play must <b>start with the last letter</b> of the word before it:
-          <span class="example">PLANET ➜ <b>T</b>IGER ➜ <b>R</b>ABBIT ➜ <b>T</b>URTLE…</span></li>
+          <span class="example">PLANET ➜ <b>T</b>IGER ➜ <b>R</b>ABBIT ➜ <b>T</b>URTLE…</span>
+          Every word you link <b>lights a paper lantern</b> in the festival sky above the board —
+          fill the sky before the clock runs out!</li>
         <li><b>SCORE.</b> A word scores its <b>length × your streak multiplier</b>. Every 3 links in a row
           raises the multiplier (×1 → ×2 → ×3… up to ×5). Any rejected word resets your streak.</li>
         <li><span class="gold-text"><b>★ GOLDEN LETTER.</b></span> A word containing the golden letter scores
-          <b>DOUBLE</b>. It changes every 15 seconds — hunt it while it lasts!</li>
+          <b>DOUBLE</b> — and lights a bigger <b>golden lantern</b>. The letter changes every 15 seconds — hunt it while it lasts!</li>
         <li><span class="rust-text"><b>✕ RUST LETTER.</b></span> A word containing the rust letter is
-          <b>rejected</b> and breaks your streak. It changes every 15 seconds too — check before you play.</li>
+          <b>rejected</b>, breaks your streak, and calls a <b>rain cloud</b> that douses your newest lantern.
+          It changes every 15 seconds too — check before you play.</li>
         <li><b>RULES OF THE CHAIN.</b> Real English words of 3+ letters, each used only once. The clock runs
           for <b>90 seconds</b> — the longest, richest chain wins.</li>
       </ol>
@@ -57,6 +72,8 @@
       </div>
       <div class="hud-item hud-logo">GOLDEN CHAIN</div>
     </header>
+
+    <div id="sky" class="sky" aria-label="The festival sky: one lit lantern for every word you have linked"></div>
 
     <div class="play-grid">
       <div class="panel play-main">
@@ -112,7 +129,8 @@
   <!-- RESULTS -->
   <section id="screen-end" class="screen hidden">
     <h1 class="end-title">⏱ TIME UP!</h1>
-    <p class="end-sub">The chain is closed. Here is what you forged:</p>
+    <p class="end-sub">The festival ends — here is the sky you lit, and what you forged:</p>
+    <div id="end-sky" class="sky end-sky" aria-label="The sky full of your lanterns"></div>
     <div class="panel end-panel">
       <div class="end-score-row">
         <div>

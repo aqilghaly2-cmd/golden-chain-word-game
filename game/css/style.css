@@ -1,13 +1,20 @@
-/* Golden Chain: a deep-navy board lit by molten gold. Everything is CSS — gradient tiles,
-   chunky system type, soft glows — so the game needs no image files at all and every word
-   stays crisp at screenshot size. */
-:root {
-  --ink: #0d1526;
-  --ink-2: #13203c;
-  --panel: #16263f;
-  --panel-edge: #2c4a73;
-  --paper: #f4f7fc;
+/* Golden Chain's skin lives in three layers, so a whole new theme drops in without
+   touching the game's logic or layout:
+   1. THEME BLOCKS — one per theme, setting only palette variables and scene paints.
+      The active theme is named by <body data-theme="...">; add a theme by copying a
+      block, changing its variables, and naming it on the body.
+   2. THE SCENE — a fixed backdrop of layered bands, glowing orbs and drifting embers
+      behind the board; each theme paints it from its own variables.
+   3. COMPONENTS — the board, tiles, cards and banners, built only from the variables.
+   Every visual is CSS: no image files, and text stays crisp at screenshot size. */
+
+/* ================= 1. THEME BLOCKS ================= */
+body[data-theme="midnight-forge"] {
+  --ink: #0c1424;
+  --paper: #f6f8fd;
   --muted: #a9bcd8;
+  --panel: #172842;
+  --panel-edge: #31517e;
   --gold: #ffc93c;
   --gold-2: #ff9d2e;
   --gold-ink: #4a2f00;
@@ -15,38 +22,171 @@
   --rust-dark: #8f2d20;
   --green: #3ddc84;
   --red: #ff5d5d;
+  --scene-top: #1b2f52;
+  --scene-bottom: #0a1120;
+  --glow-a: rgba(255, 190, 60, 0.34);
+  --glow-b: rgba(64, 200, 160, 0.16);
+  --band-back: #101f3a;
+  --band-front: #0a1526;
+  --orb: #ffcf5e;
+  --tray-a: #2b1f0a;
+  --tray-b: #1a1206;
+  --tray-edge: #7a5c1c;
+  --tile-a: #fff6dd;
+  --tile-b: #f0d9a4;
+  --tile-edge: #a87f24;
+  --tile-shadow: #7c5c12;
+  --tile-ink: #3a2a08;
+  --link-ink: #c26a00;
+  --wood-a: #a4713a;
+  --wood-b: #7c5225;
+  --wood-edge: #54360f;
+  --wood-ink: #ffeec2;
+  --lantern-hi: #fff3c4;
+  --lantern-mid: #ffb347;
+  --lantern-low: #ff7b2e;
+  --lantern-gold-hi: #fff8d6;
+  --lantern-gold-mid: #ffd23c;
+  --lantern-gold-low: #ff9d2e;
+  --lantern-cap: #6b4a12;
+  --cloud: rgba(28, 40, 72, 0.5);
+  --water-a: #12233f;
+  --water-b: #0a1526;
 }
 
+/* FESTIVAL LAMPION — a lantern festival at dusk: an indigo-to-amber sky over rooftop
+   silhouettes and water, a wooden festival stall for a board, paper tiles, and a sky
+   that fills with lit paper lanterns, one for every word the player links. */
+body[data-theme="festival-lampion"] {
+  --ink: #120c30;
+  --paper: #fdf6ec;
+  --muted: #cdbcf0;
+  --panel: #26154a;
+  --panel-edge: #5f3f86;
+  --gold: #ffc93c;
+  --gold-2: #ff9d2e;
+  --gold-ink: #4a2f00;
+  --rust: #ff7a5c;
+  --rust-dark: #93321f;
+  --green: #3ddc84;
+  --red: #ff5d5d;
+  --scene-top: #171038;
+  --scene-bottom: #f59a4a;
+  --glow-a: rgba(255, 150, 80, 0.38);
+  --glow-b: rgba(230, 90, 140, 0.2);
+  --band-back: #241457;
+  --band-front: #150b33;
+  --orb: #ffb347;
+  --tray-a: #5d3c1c;
+  --tray-b: #38220e;
+  --tray-edge: #96682a;
+  --tile-a: #fff8e6;
+  --tile-b: #ffe9bd;
+  --tile-edge: #c99a3a;
+  --tile-shadow: #9a7420;
+  --tile-ink: #43300a;
+  --link-ink: #d35400;
+  --wood-a: #c0452f;
+  --wood-b: #8e2a1c;
+  --wood-edge: #5f1a10;
+  --wood-ink: #ffe9c9;
+  --lantern-hi: #fff3c4;
+  --lantern-mid: #ffb347;
+  --lantern-low: #ff7b2e;
+  --lantern-gold-hi: #fff8d6;
+  --lantern-gold-mid: #ffd23c;
+  --lantern-gold-low: #ff9d2e;
+  --lantern-cap: #7a2d1a;
+  --cloud: rgba(74, 42, 116, 0.55);
+  --water-a: #311a63;
+  --water-b: #170d38;
+  background: linear-gradient(180deg, #120c30 0%, #2a1660 34%, #5c2560 58%, #a03d4e 78%, #e0703a 90%, #f59a4a 100%);
+  background-attachment: fixed;
+}
+/* The festival sky's furniture: a pale moon, slow clouds, rooftop silhouettes where the
+   forge theme has hills, distant lanterns for its orbs, and lamplit water at the foot. */
+body[data-theme="festival-lampion"] .scene-band-back {
+  border-radius: 0;
+  height: 150px;
+  bottom: 44px;
+  clip-path: polygon(0 100%, 0 62%, 6% 62%, 6% 44%, 11% 44%, 13% 30%, 15% 44%, 21% 44%, 21% 58%, 28% 58%, 28% 40%, 33% 40%, 35% 26%, 37% 40%, 44% 40%, 44% 56%, 51% 56%, 51% 38%, 56% 38%, 58% 24%, 60% 38%, 67% 38%, 67% 54%, 74% 54%, 74% 42%, 79% 42%, 81% 28%, 83% 42%, 89% 42%, 89% 58%, 95% 58%, 95% 46%, 100% 46%, 100% 100%);
+}
+body[data-theme="festival-lampion"] .scene-band-front {
+  border-radius: 0;
+  height: 96px;
+  bottom: 0;
+  clip-path: polygon(0 100%, 0 48%, 8% 48%, 8% 30%, 12% 30%, 14% 14%, 16% 30%, 24% 30%, 24% 50%, 33% 50%, 33% 28%, 38% 28%, 40% 12%, 42% 28%, 50% 28%, 50% 46%, 59% 46%, 59% 26%, 64% 26%, 66% 10%, 68% 26%, 76% 26%, 76% 44%, 85% 44%, 85% 30%, 90% 30%, 92% 16%, 94% 30%, 100% 30%, 100% 100%);
+}
+body[data-theme="festival-lampion"] .scene-orb {
+  border-radius: 46% 46% 46% 46% / 56% 56% 44% 44%;
+  background: radial-gradient(ellipse at 50% 42%, var(--lantern-hi), var(--lantern-mid) 58%, var(--lantern-low));
+  box-shadow: 0 0 26px 7px rgba(255, 160, 60, 0.45);
+  filter: none;
+}
+body[data-theme="festival-lampion"] .scene-orb::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 36%;
+  height: 7px;
+  border-radius: 3px;
+  background: var(--lantern-cap);
+}
+body[data-theme="festival-lampion"] .scene-orb::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30%;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--lantern-cap);
+}
+/* Festival signage: a deep board with a gold trim, and the clock as a string of lights
+   that goes out bulb by bulb as the seconds burn down. */
+body[data-theme="festival-lampion"] .hud {
+  border-color: #7a4a8f;
+  border-bottom: 4px solid var(--gold);
+  background: linear-gradient(180deg, rgba(192, 69, 47, 0.18), rgba(0, 0, 0, 0.12)), var(--panel);
+}
+body[data-theme="festival-lampion"] .time-track { background: transparent; height: 14px; border-radius: 0; overflow: visible; }
+body[data-theme="festival-lampion"] #time-bar {
+  height: 14px;
+  border-radius: 0;
+  background: radial-gradient(circle at 50% 50%, #ffe9a0 3.2px, #ffb347 4.8px, rgba(255, 150, 50, 0) 6.5px);
+  background-size: 17px 14px;
+  background-repeat: repeat-x;
+  filter: drop-shadow(0 0 5px rgba(255, 170, 60, 0.85));
+}
+body[data-theme="festival-lampion"] #time-bar.low {
+  background: radial-gradient(circle at 50% 50%, #ffc4b0 3.2px, #ff5d43 4.8px, rgba(255, 80, 60, 0) 6.5px);
+  background-size: 17px 14px;
+  background-repeat: repeat-x;
+}
+
+/* ================= base ================= */
 * { box-sizing: border-box; }
-
-html, body {
-  margin: 0;
-  min-height: 100%;
-}
+html, body { margin: 0; min-height: 100%; }
 
 body {
   font-family: "Segoe UI", system-ui, -apple-system, Verdana, sans-serif;
   color: var(--paper);
-  background:
-    radial-gradient(900px 500px at 15% -10%, rgba(255, 201, 60, 0.16), transparent 60%),
-    radial-gradient(1000px 600px at 110% 110%, rgba(61, 220, 132, 0.08), transparent 55%),
-    linear-gradient(160deg, var(--ink) 0%, var(--ink-2) 100%);
+  background: linear-gradient(165deg, var(--scene-top) 0%, var(--scene-bottom) 78%);
   background-attachment: fixed;
+  overflow-x: hidden;
 }
 
-#app {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 22px 26px 30px;
-}
-
+#app { position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; padding: 22px 26px 30px; }
 .hidden { display: none !important; }
 
 .panel {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015)), var(--panel);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015)), var(--panel);
   border: 1px solid var(--panel-edge);
   border-radius: 16px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .gold-text {
@@ -55,12 +195,84 @@ body {
   background-clip: text;
   color: transparent;
 }
-
 .rust-text { color: var(--rust); }
 
+/* ================= 2. THE SCENE ================= */
+.scene { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.scene::before {
+  content: "";
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(820px 460px at 12% -8%, var(--glow-a), transparent 62%),
+    radial-gradient(900px 560px at 108% 112%, var(--glow-b), transparent 58%);
+}
+.scene-band { position: absolute; left: -6%; right: -6%; border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
+.scene-band-back { bottom: 34px; height: 120px; background: var(--band-back); opacity: 0.75; }
+.scene-band-front { bottom: -30px; height: 110px; background: var(--band-front); }
+.scene-orb {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, #fff3c4, var(--orb) 55%, rgba(255, 160, 40, 0) 78%);
+  filter: blur(0.4px);
+  animation: orb-float 7s ease-in-out infinite;
+}
+.orb-a { width: 54px; height: 54px; left: 6%; top: 16%; }
+.orb-b { width: 34px; height: 34px; right: 10%; top: 10%; animation-delay: -2.4s; }
+.orb-c { width: 24px; height: 24px; right: 22%; top: 30%; animation-delay: -4.6s; }
+@keyframes orb-float { 50% { transform: translateY(-16px); } }
+.scene-embers {
+  position: absolute; left: 12%; top: 64%;
+  width: 5px; height: 5px; border-radius: 50%;
+  background: var(--orb);
+  box-shadow:
+    90px -30px 0 1px var(--orb), 210px 12px 0 0 var(--orb), 330px -44px 0 1px var(--orb),
+    470px -8px 0 0 var(--orb), 620px -38px 0 1px var(--orb), 760px 6px 0 0 var(--orb),
+    900px -26px 0 1px var(--orb), 150px 42px 0 0 var(--orb), 540px 48px 0 1px var(--orb),
+    830px 40px 0 0 var(--orb);
+  opacity: 0.65;
+  animation: embers-drift 9s ease-in-out infinite;
+}
+@keyframes embers-drift { 50% { transform: translateY(-12px); opacity: 0.95; } }
+body.staged .scene-orb, body.staged .scene-embers { animation: none; }
+/* A pale moon and slow clouds cross the upper sky; lamplit water lies at the foot. In the
+   forge theme they sit quietly in its colours; the festival theme makes them the scene. */
+.scene-moon {
+  position: absolute;
+  top: 46px;
+  right: 6%;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 38%, #fffdf0, #f7e3a1 62%, #e8c877);
+  box-shadow: 0 0 44px 12px rgba(250, 225, 150, 0.35);
+  opacity: 0.92;
+}
+.scene-cloud {
+  position: absolute;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--cloud);
+  filter: blur(15px);
+}
+.cloud-a { width: 340px; top: 96px; left: 5%; animation: cloud-drift 26s ease-in-out infinite alternate; }
+.cloud-b { width: 430px; top: 158px; right: 3%; animation: cloud-drift 32s ease-in-out infinite alternate-reverse; }
+@keyframes cloud-drift { to { transform: translateX(46px); } }
+body.staged .scene-cloud { animation: none; }
+.scene-water {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 58px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 190, 100, 0.13) 0 34px, transparent 34px 92px),
+    linear-gradient(180deg, transparent, var(--water-a) 45%, var(--water-b));
+  opacity: 0.85;
+}
+
+/* ================= 3. COMPONENTS ================= */
 /* ---------- title screen ---------- */
 #screen-title { text-align: center; padding-top: 8px; }
-
 .logo { line-height: 0.94; margin-bottom: 6px; }
 .logo-chain {
   font-family: Georgia, "Times New Roman", serif;
@@ -71,21 +283,10 @@ body {
   text-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
 }
 .logo-chain.gold-text { font-size: 96px; filter: drop-shadow(0 5px 0 rgba(0, 0, 0, 0.35)); }
-
 .tagline { font-size: 19px; color: var(--muted); margin: 10px 0 18px; }
 
-.howto {
-  text-align: left;
-  max-width: 860px;
-  margin: 0 auto 20px;
-  padding: 18px 26px 14px;
-}
-.howto h2 {
-  margin: 0 0 10px;
-  font-size: 21px;
-  letter-spacing: 3px;
-  color: var(--gold);
-}
+.howto { text-align: left; max-width: 860px; margin: 0 auto 20px; padding: 18px 26px 14px; }
+.howto h2 { margin: 0 0 10px; font-size: 21px; letter-spacing: 3px; color: var(--gold); }
 .rules { margin: 0; padding-left: 22px; font-size: 16.5px; line-height: 1.5; }
 .rules li { margin-bottom: 8px; }
 .rules .example {
@@ -111,7 +312,7 @@ body {
   cursor: pointer;
   color: var(--gold-ink);
   background: linear-gradient(180deg, #ffe98a, var(--gold) 55%, var(--gold-2));
-  box-shadow: 0 6px 0 #a86e00, 0 12px 22px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 6px 0 #a86e00, 0 12px 22px rgba(0, 0, 0, 0.4), inset 0 1px 0 #fffbe8;
   transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.15s ease;
 }
 .btn:hover { filter: brightness(1.07); }
@@ -120,87 +321,190 @@ body {
 .best-line { color: var(--muted); font-size: 16px; margin-top: 14px; }
 .best-line b { color: var(--gold); }
 
-/* ---------- play screen ---------- */
-.hud {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  padding: 12px 22px;
-  margin-bottom: 16px;
-}
+/* ---------- play screen: the board ---------- */
+.hud { display: flex; align-items: center; gap: 28px; padding: 10px 22px; margin-bottom: 12px; }
 .hud-item { display: flex; flex-direction: column; min-width: 92px; }
 .hud-label { font-size: 12px; letter-spacing: 2.5px; color: var(--muted); font-weight: 700; }
 .hud-value { font-size: 30px; font-weight: 900; line-height: 1.05; }
+.hud-value.bump { animation: bump 0.3s ease; }
+@keyframes bump { 35% { transform: scale(1.22); } }
 .time-item { flex: 1.2; }
-.time-track {
-  height: 9px;
-  border-radius: 99px;
-  background: rgba(255, 255, 255, 0.12);
-  overflow: hidden;
-  margin-top: 5px;
-}
-#time-bar {
-  height: 100%;
-  width: 100%;
-  border-radius: 99px;
-  background: linear-gradient(90deg, var(--gold-2), var(--gold));
-  transition: width 0.12s linear;
-}
+.time-track { height: 9px; border-radius: 99px; background: rgba(255, 255, 255, 0.12); overflow: hidden; margin-top: 5px; }
+#time-bar { height: 100%; width: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--gold-2), var(--gold)); transition: width 0.12s linear; }
 #time-bar.low { background: linear-gradient(90deg, #d43a2a, var(--red)); }
-.hud-logo {
-  margin-left: auto;
-  font-family: Georgia, serif;
-  font-weight: 900;
-  letter-spacing: 2px;
-  font-size: 19px;
-  color: var(--gold);
-  text-align: right;
-}
+.hud-logo { margin-left: auto; font-family: Georgia, serif; font-weight: 900; letter-spacing: 2px; font-size: 19px; color: var(--gold); text-align: right; }
 
 .play-grid { display: grid; grid-template-columns: 1fr 262px; gap: 16px; align-items: start; }
-.play-main { padding: 18px 22px 16px; }
-
+.play-main {
+  padding: 14px 22px 12px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.022) 0 2px, transparent 2px 74px),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015)),
+    var(--panel);
+}
 .chain-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
 .chain-title { font-size: 13px; letter-spacing: 2.5px; font-weight: 800; color: var(--muted); }
 .chain-count { font-size: 14px; color: var(--muted); }
 .chain-count b { color: var(--gold); font-size: 17px; }
 
+/* The tray the chain is built on: a dark, rimmed board the letter tiles sit in. */
 .chain {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 7px 5px;
-  min-height: 96px;
-  max-height: 148px;
+  gap: 8px 6px;
+  min-height: 92px;
+  max-height: 152px;
   overflow-y: auto;
   padding: 12px;
-  border-radius: 12px;
-  background: rgba(0, 0, 0, 0.28);
-  border: 1px dashed rgba(255, 201, 60, 0.35);
+  border-radius: 16px;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 26px),
+    linear-gradient(180deg, var(--tray-a), var(--tray-b));
+  border: 3px solid var(--tray-edge);
+  box-shadow:
+    inset 0 4px 16px rgba(0, 0, 0, 0.6),
+    inset 0 -2px 0 rgba(255, 255, 255, 0.06),
+    0 4px 0 rgba(0, 0, 0, 0.35);
 }
+/* Chunky tactile letter tiles. */
 .chain-word {
   font-weight: 900;
   font-size: 20px;
   letter-spacing: 1.5px;
-  padding: 5px 11px;
+  padding: 6px 12px 7px;
   border-radius: 10px;
-  background: linear-gradient(180deg, #274268, #1b3050);
-  border: 1px solid #3c639b;
+  color: var(--tile-ink);
+  background: linear-gradient(180deg, var(--tile-a), var(--tile-b));
+  border: 1px solid var(--tile-edge);
+  box-shadow: 0 3px 0 var(--tile-shadow), 0 7px 12px rgba(0, 0, 0, 0.4), inset 0 1px 0 #fffdf4;
   white-space: nowrap;
+  animation: chip-in 0.18s ease;
 }
-.chain-word.starter { background: linear-gradient(180deg, #4d3d12, #3a2d0c); border-color: #8a6d1f; }
-.chain-word .link-letter { color: var(--gold); }
+body.staged .chain-word { animation: none; }
+@keyframes chip-in { 0% { transform: scale(0.6) rotate(-3deg); opacity: 0; } 70% { transform: scale(1.08); } 100% { transform: scale(1); opacity: 1; } }
+.chain-word.starter {
+  color: var(--wood-ink);
+  background: linear-gradient(180deg, var(--wood-a), var(--wood-b));
+  border-color: var(--wood-edge);
+  box-shadow: 0 3px 0 #42300f, 0 7px 12px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 238, 194, 0.5);
+}
+.chain-word .link-letter { color: var(--link-ink); }
 .chain-word .next-letter {
-  color: var(--ink);
-  background: var(--gold);
+  color: var(--gold-ink);
+  background: linear-gradient(180deg, #ffe98a, var(--gold) 60%, var(--gold-2));
   border-radius: 4px;
   padding: 0 3px;
+  box-shadow: 0 0 10px rgba(255, 201, 60, 0.65);
   animation: pulse 1s ease-in-out infinite;
 }
-.chain-arrow { color: var(--gold); font-size: 15px; }
-@keyframes pulse { 50% { filter: brightness(1.5); } }
+.chain-arrow { color: var(--gold); font-size: 15px; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5); }
+@keyframes pulse { 50% { filter: brightness(1.45); } }
 
-.prompt-row { margin: 16px 0 10px; }
+/* The festival sky above the board: every accepted word lights a paper lantern that
+   rises into it and stays glowing for the rest of the round. */
+.sky {
+  position: relative;
+  height: 92px;
+  margin-bottom: 12px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(12, 7, 34, 0.6), rgba(34, 16, 60, 0.38) 58%, rgba(255, 140, 60, 0.14));
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.4);
+}
+.sky.end-sky { height: 148px; max-width: 860px; margin: 0 auto 16px; }
+.lantern {
+  position: absolute;
+  width: 42px;
+  height: 50px;
+  transform: translateX(-50%);
+  border-radius: 46% 46% 46% 46% / 56% 56% 44% 44%;
+  background: radial-gradient(ellipse at 50% 40%, var(--lantern-hi), var(--lantern-mid) 58%, var(--lantern-low));
+  box-shadow: 0 0 18px 4px rgba(255, 160, 60, 0.45), inset 0 -6px 10px rgba(160, 60, 0, 0.35);
+  animation: lantern-rise 0.8s ease-out, lantern-bob 4.5s ease-in-out 0.8s infinite alternate;
+}
+.lantern::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 36%;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--lantern-cap);
+}
+.lantern::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30%;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--lantern-cap);
+}
+.lantern.golden {
+  width: 54px;
+  height: 64px;
+  z-index: 2;
+  background: radial-gradient(ellipse at 50% 40%, var(--lantern-gold-hi), var(--lantern-gold-mid) 58%, var(--lantern-gold-low));
+  box-shadow: 0 0 32px 10px rgba(255, 190, 60, 0.62), inset 0 -7px 12px rgba(170, 90, 0, 0.35);
+}
+.lantern.dimmed { filter: saturate(0.22) brightness(0.48); box-shadow: none; }
+.lantern-word {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  color: #ffeec9;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
+  white-space: nowrap;
+}
+@keyframes lantern-rise {
+  from { transform: translate(-50%, 30px) scale(0.6); opacity: 0; }
+  to { transform: translate(-50%, 0) scale(1); opacity: 1; }
+}
+@keyframes lantern-bob { from { margin-top: 0; } to { margin-top: -6px; } }
+body.staged .lantern { animation: none; }
+/* The rust letter's rain cloud: it gathers over the newest lantern and rains on it. */
+.rain-cloud {
+  position: absolute;
+  width: 94px;
+  height: 30px;
+  transform: translateX(-50%);
+  z-index: 5;
+  pointer-events: none;
+  animation: cloud-in 0.3s ease;
+}
+.rain-cloud::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #62748f, #333f5c);
+  box-shadow: 15px 5px 0 -2px #48597a, -15px 6px 0 -3px #3d4f6f;
+}
+.rain-cloud::after {
+  content: "";
+  position: absolute;
+  top: 32px;
+  left: 10px;
+  right: 10px;
+  height: 30px;
+  background: repeating-linear-gradient(100deg, rgba(165, 205, 255, 0.9) 0 2px, transparent 2px 11px);
+  animation: rain-fall 0.45s linear infinite;
+}
+@keyframes cloud-in { from { opacity: 0; transform: translateX(-50%) translateY(-8px); } }
+@keyframes rain-fall { from { background-position: 0 -12px; } to { background-position: -4px 12px; } }
+body.staged .rain-cloud, body.staged .rain-cloud::after { animation: none; }
+
+.prompt-row { margin: 12px 0 8px; }
 .need { display: flex; align-items: center; gap: 14px; }
 .need-label { font-size: 13px; letter-spacing: 2px; font-weight: 800; color: var(--muted); max-width: 150px; }
 .need-tile {
@@ -213,7 +517,7 @@ body {
   border-radius: 14px;
   color: var(--gold-ink);
   background: linear-gradient(180deg, #ffe98a, var(--gold) 55%, var(--gold-2));
-  box-shadow: 0 5px 0 #a86e00, 0 10px 18px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 5px 0 #a86e00, 0 10px 18px rgba(0, 0, 0, 0.4), inset 0 1px 0 #fffbe8;
 }
 .need-word { font-size: 17px; color: var(--muted); }
 .need-word b { color: var(--paper); letter-spacing: 1px; }
@@ -235,10 +539,13 @@ body {
 }
 #entry-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(255, 201, 60, 0.25); }
 #entry-input::placeholder { color: #5f7699; text-transform: none; letter-spacing: 0; font-weight: 600; }
+#entry-input.shake { animation: shake 0.32s ease; }
+@keyframes shake { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
 
 .feedback {
-  margin-top: 14px;
-  min-height: 56px;
+  position: relative;
+  margin-top: 12px;
+  min-height: 50px;
   display: flex;
   align-items: center;
   padding: 10px 16px;
@@ -247,16 +554,30 @@ body {
   line-height: 1.4;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.12);
+  overflow: hidden;
 }
 .feedback.good { background: rgba(61, 220, 132, 0.14); border-color: rgba(61, 220, 132, 0.6); }
 .feedback.gold {
-  background: linear-gradient(180deg, rgba(255, 201, 60, 0.28), rgba(255, 157, 46, 0.18));
+  background: linear-gradient(180deg, rgba(255, 201, 60, 0.3), rgba(255, 157, 46, 0.18));
   border-color: var(--gold);
-  box-shadow: 0 0 24px rgba(255, 201, 60, 0.35);
+  box-shadow: 0 0 26px rgba(255, 201, 60, 0.4);
 }
 .feedback.bad { background: rgba(255, 93, 93, 0.13); border-color: rgba(255, 93, 93, 0.6); }
 .feedback.pop { animation: pop 0.25s ease; }
 @keyframes pop { 0% { transform: scale(0.97); } 60% { transform: scale(1.015); } 100% { transform: scale(1); } }
+/* Golden sparkles that burst over the banner when a golden word lands (live play only). */
+.spark {
+  position: absolute;
+  width: 9px; height: 9px;
+  border-radius: 2px;
+  background: var(--gold);
+  box-shadow: 0 0 10px 2px rgba(255, 201, 60, 0.8);
+  animation: spark-fly 0.7s ease-out forwards;
+}
+@keyframes spark-fly {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) rotate(200deg) scale(0.3); opacity: 0; }
+}
 
 .best-word-line { margin: 12px 0 0; font-size: 15px; color: var(--muted); }
 .best-word-line b { color: var(--gold); }
@@ -265,36 +586,50 @@ body {
 .play-side { display: flex; flex-direction: column; gap: 16px; }
 .letter-card {
   border-radius: 16px;
-  padding: 14px 16px 12px;
+  padding: 12px 14px 10px;
   text-align: center;
   border: 1px solid var(--panel-edge);
   background: var(--panel);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 .letter-card-head { font-size: 14px; font-weight: 900; letter-spacing: 2px; margin-bottom: 8px; }
-.golden-card { border-color: #8a6d1f; background: linear-gradient(180deg, rgba(255, 201, 60, 0.14), rgba(255, 201, 60, 0.03)), var(--panel); }
+.golden-card { border-color: #8a6d1f; background: linear-gradient(180deg, rgba(255, 201, 60, 0.15), rgba(255, 201, 60, 0.03)), var(--panel); }
 .golden-card .letter-card-head { color: var(--gold); }
-.rust-card { border-color: var(--rust-dark); background: linear-gradient(180deg, rgba(255, 106, 85, 0.13), rgba(255, 106, 85, 0.03)), var(--panel); }
+.rust-card { border-color: var(--rust-dark); background: linear-gradient(180deg, rgba(255, 106, 85, 0.14), rgba(255, 106, 85, 0.03)), var(--panel); }
 .rust-card .letter-card-head { color: var(--rust); }
 .letter-tile {
-  font-size: 52px;
+  position: relative;
+  font-size: 48px;
   font-weight: 900;
-  width: 78px;
-  height: 78px;
-  margin: 0 auto 8px;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 6px;
   display: grid;
   place-items: center;
   border-radius: 16px;
+  overflow: hidden;
 }
 .gold-tile {
   color: var(--gold-ink);
   background: linear-gradient(180deg, #ffe98a, var(--gold) 55%, var(--gold-2));
-  box-shadow: 0 6px 0 #a86e00, 0 0 28px rgba(255, 201, 60, 0.45);
+  box-shadow: 0 6px 0 #a86e00, 0 0 30px rgba(255, 201, 60, 0.5), inset 0 1px 0 #fffbe8;
 }
+.gold-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.55) 48%, transparent 62%);
+  transform: translateX(-120%);
+  animation: sheen 3.2s ease-in-out infinite;
+}
+body.staged .gold-tile::after { animation: none; }
+@keyframes sheen { 0%, 55% { transform: translateX(-120%); } 85%, 100% { transform: translateX(120%); } }
 .rust-tile {
   color: #ffe9e4;
-  background: linear-gradient(180deg, #b8473a, var(--rust-dark));
-  box-shadow: 0 6px 0 #5f1d14, inset 0 0 18px rgba(0, 0, 0, 0.35);
+  background:
+    repeating-linear-gradient(37deg, rgba(0, 0, 0, 0.13) 0 3px, transparent 3px 11px),
+    linear-gradient(180deg, #b8473a, var(--rust-dark));
+  box-shadow: 0 6px 0 #5f1d14, inset 0 2px 8px rgba(0, 0, 0, 0.45);
 }
 .letter-card p { margin: 0; font-size: 14.5px; color: var(--muted); line-height: 1.4; }
 .letter-card p b { color: var(--paper); }
@@ -305,10 +640,10 @@ body {
 .mini-rules ul b { color: var(--gold); letter-spacing: 0; }
 
 /* ---------- end screen ---------- */
-#screen-end { text-align: center; padding-top: 16px; }
-.end-title { font-family: Georgia, serif; font-size: 52px; margin: 0 0 4px; letter-spacing: 2px; }
-.end-sub { color: var(--muted); font-size: 18px; margin: 0 0 18px; }
-.end-panel { max-width: 860px; margin: 0 auto; padding: 22px 26px; text-align: left; }
+#screen-end { text-align: center; padding-top: 10px; }
+.end-title { font-family: Georgia, serif; font-size: 46px; margin: 0 0 4px; letter-spacing: 2px; }
+.end-sub { color: var(--muted); font-size: 18px; margin: 0 0 12px; }
+.end-panel { max-width: 860px; margin: 0 auto; padding: 18px 26px; text-align: left; }
 .end-score-row { display: flex; gap: 60px; margin-bottom: 14px; }
 .end-score { font-size: 64px; font-weight: 900; line-height: 1; }
 .end-score.small { font-size: 40px; color: var(--paper); padding-top: 12px; }

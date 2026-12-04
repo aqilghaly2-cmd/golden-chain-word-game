@@ -23,6 +23,8 @@ const els = {
   bestWord: document.getElementById('stat-best'),
   feedback: document.getElementById('feedback'),
   input: document.getElementById('entry-input'),
+  sky: document.getElementById('sky'),
+  endSky: document.getElementById('end-sky'),
   endScore: document.getElementById('end-score'),
   endBest: document.getElementById('end-best'),
   endWords: document.getElementById('end-words'),
@@ -115,5 +117,7 @@ function runGame() {
   status.textContent = 'Golden Chain. Press Start to play.';
 }
 
-if (shot) runShot(shot);
-else runGame();
+if (shot) {
+  document.body.classList.add('staged');
+  runShot(shot);
+} else runGame();
