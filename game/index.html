@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Chain — the word-chain game with a golden letter and a rust letter</title>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<main id="app">
+
+  <!-- TITLE + HOW TO PLAY -->
+  <section id="screen-title" class="screen">
+    <div class="logo" aria-hidden="true">
+      <div class="logo-chain">GOLDEN</div>
+      <div class="logo-chain gold-text">CHAIN</div>
+    </div>
+    <p class="tagline">Ninety seconds. One chain of words. Two letters out to get you — and make you rich.</p>
+
+    <div class="panel howto">
+      <h2>HOW TO PLAY</h2>
+      <ol class="rules">
+        <li><b>CHAIN.</b> Each word you play must <b>start with the last letter</b> of the word before it:
+          <span class="example">PLANET ➜ <b>T</b>IGER ➜ <b>R</b>ABBIT ➜ <b>T</b>URTLE…</span></li>
+        <li><b>SCORE.</b> A word scores its <b>length × your streak multiplier</b>. Every 3 links in a row
+          raises the multiplier (×1 → ×2 → ×3… up to ×5). Any rejected word resets your streak.</li>
+        <li><span class="gold-text"><b>★ GOLDEN LETTER.</b></span> A word containing the golden letter scores
+          <b>DOUBLE</b>. It changes every 15 seconds — hunt it while it lasts!</li>
+        <li><span class="rust-text"><b>✕ RUST LETTER.</b></span> A word containing the rust letter is
+          <b>rejected</b> and breaks your streak. It changes every 15 seconds too — check before you play.</li>
+        <li><b>RULES OF THE CHAIN.</b> Real English words of 3+ letters, each used only once. The clock runs
+          for <b>90 seconds</b> — the longest, richest chain wins.</li>
+      </ol>
+      <p class="controls"><b>CONTROLS:</b> type a word and press <b>ENTER</b> (or click <b>LINK IT</b>).
+        That is all — your keyboard is the controller.</p>
+    </div>
+
+    <button id="btn-start" class="btn btn-gold big" type="button">▶ START THE CHAIN — 90 SECONDS</button>
+    <p class="best-line">Best score so far: <b id="title-best">0</b></p>
+  </section>
+
+  <!-- PLAY -->
+  <section id="screen-play" class="screen hidden">
+    <header class="hud panel">
+      <div class="hud-item time-item">
+        <span class="hud-label">TIME</span>
+        <span id="hud-time" class="hud-value">90</span>
+        <div class="time-track"><div id="time-bar"></div></div>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">SCORE</span>
+        <span id="hud-score" class="hud-value gold-text">0</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">STREAK</span>
+        <span class="hud-value"><span id="hud-streak-count">0</span> links · <span id="hud-streak" class="gold-text">×1</span></span>
+      </div>
+      <div class="hud-item hud-logo">GOLDEN CHAIN</div>
+    </header>
+
+    <div class="play-grid">
+      <div class="panel play-main">
+        <div class="chain-head">
+          <span class="chain-title">YOUR CHAIN</span>
+          <span class="chain-count"><b id="stat-words">0</b> words linked</span>
+        </div>
+        <div id="chain" class="chain" aria-label="The chain of words so far"></div>
+
+        <div class="prompt-row">
+          <div class="need">
+            <span class="need-label">NEXT WORD MUST START WITH</span>
+            <span id="need-letter" class="need-tile">E</span>
+            <span class="need-word">after <b id="need-word">PLANET</b></span>
+          </div>
+        </div>
+
+        <form id="entry-form" autocomplete="off">
+          <input id="entry-input" type="text" placeholder="type your word…" aria-label="Type your word"
+                 autocapitalize="none" spellcheck="false" maxlength="24">
+          <button id="btn-link" class="btn btn-gold" type="submit">LINK IT ⛓</button>
+        </form>
+
+        <div id="feedback" class="feedback" role="status"></div>
+
+        <p class="best-word-line">Best word this round: <b id="stat-best">—</b></p>
+      </div>
+
+      <aside class="play-side">
+        <div class="letter-card golden-card">
+          <div class="letter-card-head">★ GOLDEN LETTER</div>
+          <div id="golden-letter" class="letter-tile gold-tile">A</div>
+          <p>Words containing it score <b>DOUBLE</b>.</p>
+        </div>
+        <div class="letter-card rust-card">
+          <div class="letter-card-head">✕ RUST LETTER</div>
+          <div id="rust-letter" class="letter-tile rust-tile">S</div>
+          <p>Words containing it are <b>REJECTED</b> and break your streak.</p>
+        </div>
+        <div class="panel mini-rules">
+          <b>REMEMBER</b>
+          <ul>
+            <li>Letters change every <b>15 seconds</b>.</li>
+            <li>Score = word length × streak multiplier.</li>
+            <li>Every 3 links raise the multiplier, up to ×5.</li>
+            <li>Long words ending in E, T, N, R or Y keep the chain alive.</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section id="screen-end" class="screen hidden">
+    <h1 class="end-title">⏱ TIME UP!</h1>
+    <p class="end-sub">The chain is closed. Here is what you forged:</p>
+    <div class="panel end-panel">
+      <div class="end-score-row">
+        <div>
+          <span class="hud-label">FINAL SCORE</span>
+          <div id="end-score" class="end-score gold-text">0</div>
+        </div>
+        <div>
+          <span class="hud-label">BEST EVER</span>
+          <div id="end-best" class="end-score small">0</div>
+        </div>
+      </div>
+      <div class="end-stats">
+        <div class="end-stat"><span class="hud-label">WORDS LINKED</span><b id="end-words">0</b></div>
+        <div class="end-stat"><span class="hud-label">LONGEST WORD</span><b id="end-longest">—</b></div>
+        <div class="end-stat"><span class="hud-label">BEST WORD</span><b id="end-best-word">—</b></div>
+        <div class="end-stat"><span class="hud-label">TOP MULTIPLIER</span><b id="end-streak">×1</b></div>
+      </div>
+      <div class="chain-head"><span class="chain-title">YOUR CHAIN</span></div>
+      <div id="end-chain" class="chain end-chain"></div>
+      <button id="btn-again" class="btn btn-gold big" type="button">↻ PLAY AGAIN</button>
+    </div>
+  </section>
+
+</main>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
