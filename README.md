@@ -21,9 +21,14 @@ cloud that douses your newest lantern.
 - **★ GOLDEN LETTER.** A word containing the golden letter scores **double**. It changes
   every 15 seconds.
 - **✕ RUST LETTER.** A word containing the rust letter is rejected and breaks your
-  streak. It changes every 15 seconds too.
+  streak. It changes every 15 seconds too — and it is picked kindly, so it can never
+  quietly strangle the letter you need.
+- **NEVER STRANDED.** Stall for five seconds (or trip once) and a hint bar offers real
+  words that fit. Once a round, a **🪔 RELIGHT** swaps the letter you must start with;
+  and if a word ends in a letter nothing can follow, a festival breeze swaps it free.
 - Real English words of 3+ letters, each usable once, checked against a built-in list of
-  2,600+ common words. Type a word and press ENTER — the keyboard is the controller.
+  2,700+ common words, mapped letter by letter so every letter has playable answers.
+  Type a word and press ENTER — the keyboard is the controller.
 
 ## Play it
 

@@ -179,7 +179,7 @@ body {
   overflow-x: hidden;
 }
 
-#app { position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; padding: 22px 26px 30px; }
+#app { position: relative; z-index: 2; max-width: 1180px; margin: 0 auto; padding: 16px 26px 30px; }
 .hidden { display: none !important; }
 
 .panel {
@@ -218,7 +218,10 @@ body {
 }
 .orb-a { width: 54px; height: 54px; left: 6%; top: 16%; }
 .orb-b { width: 34px; height: 34px; right: 10%; top: 10%; animation-delay: -2.4s; }
-.orb-c { width: 24px; height: 24px; right: 22%; top: 30%; animation-delay: -4.6s; }
+.orb-c { width: 24px; height: 24px; right: 16%; top: 24%; animation-delay: -4.6s; }
+.orb-d { width: 40px; height: 40px; left: 17%; top: 38%; animation-delay: -1.2s; }
+.orb-e { width: 28px; height: 28px; right: 30%; top: 6%; animation-delay: -3.4s; }
+.orb-f { width: 46px; height: 46px; right: 5%; top: 44%; animation-delay: -5.6s; }
 @keyframes orb-float { 50% { transform: translateY(-16px); } }
 .scene-embers {
   position: absolute; left: 12%; top: 64%;
@@ -272,23 +275,46 @@ body.staged .scene-cloud { animation: none; }
 
 /* ================= 3. COMPONENTS ================= */
 /* ---------- title screen ---------- */
-#screen-title { text-align: center; padding-top: 8px; }
-.logo { line-height: 0.94; margin-bottom: 6px; }
+#screen-title { text-align: center; padding-top: 0; }
+/* A festoon of festival bulbs strung over the title: a dark wire, and a bulb hanging
+   every 46 pixels, each with the same warm glow as the clock's string of lights. */
+.festoon {
+  height: 28px;
+  margin: 0 auto 2px;
+  max-width: 900px;
+  background:
+    radial-gradient(circle at 50% 62%, #fff3c4 4.5px, #ffb347 7px, rgba(255, 150, 50, 0) 10px),
+    linear-gradient(180deg, transparent 3px, rgba(20, 10, 40, 0.85) 3px, rgba(20, 10, 40, 0.85) 5px, transparent 5px);
+  background-size: 46px 28px, 100% 28px;
+  background-repeat: repeat-x, no-repeat;
+  filter: drop-shadow(0 0 6px rgba(255, 170, 60, 0.55));
+}
+.logo { line-height: 0.94; margin-bottom: 2px; }
 .logo-chain {
   font-family: Georgia, "Times New Roman", serif;
   font-weight: 900;
-  font-size: 74px;
+  font-size: 64px;
   letter-spacing: 6px;
   color: var(--paper);
   text-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
 }
-.logo-chain.gold-text { font-size: 96px; filter: drop-shadow(0 5px 0 rgba(0, 0, 0, 0.35)); }
-.tagline { font-size: 19px; color: var(--muted); margin: 10px 0 18px; }
+.logo-chain.gold-text {
+  font-size: 84px;
+  filter: drop-shadow(0 5px 0 rgba(0, 0, 0, 0.35));
+  background: linear-gradient(180deg, #ffdf5e, #ffb52e 52%, #f07f13);
+  -webkit-background-clip: text;
+  background-clip: text;
+  /* .logo-chain paints its text paper-coloured at the same specificity .gold-text uses
+     for its transparent, and later in the file — without this the gradient stays hidden
+     under solid cream letters. */
+  color: transparent;
+}
+.tagline { font-size: 18px; color: var(--muted); margin: 8px 0 12px; }
 
-.howto { text-align: left; max-width: 860px; margin: 0 auto 20px; padding: 18px 26px 14px; }
-.howto h2 { margin: 0 0 10px; font-size: 21px; letter-spacing: 3px; color: var(--gold); }
-.rules { margin: 0; padding-left: 22px; font-size: 16.5px; line-height: 1.5; }
-.rules li { margin-bottom: 8px; }
+.howto { text-align: left; max-width: 860px; margin: 0 auto 16px; padding: 14px 24px 10px; }
+.howto h2 { margin: 0 0 6px; font-size: 19px; letter-spacing: 3px; color: var(--gold); }
+.rules { margin: 0; padding-left: 22px; font-size: 15.5px; line-height: 1.42; }
+.rules li { margin-bottom: 6px; }
 .rules .example {
   display: inline-block;
   margin-top: 3px;
@@ -299,7 +325,7 @@ body.staged .scene-cloud { animation: none; }
   font-weight: 700;
   letter-spacing: 1px;
 }
-.controls { font-size: 16px; color: var(--muted); margin: 10px 0 4px; }
+.controls { font-size: 15.5px; color: var(--muted); margin: 6px 0 2px; }
 .controls b { color: var(--paper); }
 
 .btn {
@@ -317,17 +343,30 @@ body.staged .scene-cloud { animation: none; }
 }
 .btn:hover { filter: brightness(1.07); }
 .btn:active { transform: translateY(4px); box-shadow: 0 2px 0 #a86e00, 0 6px 12px rgba(0, 0, 0, 0.4); }
-.btn.big { font-size: 21px; padding: 15px 36px; }
-.best-line { color: var(--muted); font-size: 16px; margin-top: 14px; }
+.btn.big { font-size: 20px; padding: 13px 34px; }
+.best-line { color: var(--muted); font-size: 16px; margin-top: 10px; }
 .best-line b { color: var(--gold); }
 
 /* ---------- play screen: the board ---------- */
-.hud { display: flex; align-items: center; gap: 28px; padding: 10px 22px; margin-bottom: 12px; }
+.hud { display: flex; align-items: center; gap: 28px; padding: 8px 22px; margin-bottom: 10px; }
 .hud-item { display: flex; flex-direction: column; min-width: 92px; }
 .hud-label { font-size: 12px; letter-spacing: 2.5px; color: var(--muted); font-weight: 700; }
-.hud-value { font-size: 30px; font-weight: 900; line-height: 1.05; }
+.hud-value { font-size: 28px; font-weight: 900; line-height: 1.05; }
 .hud-value.bump { animation: bump 0.3s ease; }
 @keyframes bump { 35% { transform: scale(1.22); } }
+/* Streak pips: three dots under the streak that fill as the next multiplier nears. */
+.pips { color: var(--gold); font-size: 11px; letter-spacing: 3px; line-height: 1; margin-top: 3px; text-shadow: 0 0 7px rgba(255, 201, 60, 0.6); }
+/* The final ten seconds: the clock number throbs rust-red and the whole scene breathes
+   a warning glow at its edges, so the end of the round is felt, not just counted. */
+body.final-seconds .time-item .hud-value { color: var(--red); animation: time-throb 0.5s ease-in-out infinite alternate; }
+@keyframes time-throb { from { transform: scale(1); } to { transform: scale(1.14); } }
+body.final-seconds .scene::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgba(255, 60, 40, 0.28));
+  animation: edge-breathe 0.5s ease-in-out infinite alternate;
+}
+@keyframes edge-breathe { from { opacity: 0.45; } to { opacity: 1; } }
 .time-item { flex: 1.2; }
 .time-track { height: 9px; border-radius: 99px; background: rgba(255, 255, 255, 0.12); overflow: hidden; margin-top: 5px; }
 #time-bar { height: 100%; width: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--gold-2), var(--gold)); transition: width 0.12s linear; }
@@ -336,7 +375,7 @@ body.staged .scene-cloud { animation: none; }
 
 .play-grid { display: grid; grid-template-columns: 1fr 262px; gap: 16px; align-items: start; }
 .play-main {
-  padding: 14px 22px 12px;
+  padding: 12px 20px 10px;
   background:
     repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.022) 0 2px, transparent 2px 74px),
     linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015)),
@@ -353,8 +392,8 @@ body.staged .scene-cloud { animation: none; }
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 6px;
-  min-height: 92px;
-  max-height: 152px;
+  min-height: 84px;
+  max-height: 148px;
   overflow-y: auto;
   padding: 12px;
   border-radius: 16px;
@@ -370,9 +409,9 @@ body.staged .scene-cloud { animation: none; }
 /* Chunky tactile letter tiles. */
 .chain-word {
   font-weight: 900;
-  font-size: 20px;
+  font-size: 19px;
   letter-spacing: 1.5px;
-  padding: 6px 12px 7px;
+  padding: 5px 11px 6px;
   border-radius: 10px;
   color: var(--tile-ink);
   background: linear-gradient(180deg, var(--tile-a), var(--tile-b));
@@ -405,15 +444,20 @@ body.staged .chain-word { animation: none; }
    rises into it and stays glowing for the rest of the round. */
 .sky {
   position: relative;
-  height: 92px;
-  margin-bottom: 12px;
+  height: 86px;
+  margin-bottom: 10px;
   border-radius: 16px;
   overflow: hidden;
-  background: linear-gradient(180deg, rgba(12, 7, 34, 0.6), rgba(34, 16, 60, 0.38) 58%, rgba(255, 140, 60, 0.14));
+  background: linear-gradient(180deg, rgba(12, 7, 34, 0.96), rgba(34, 16, 60, 0.94) 58%, rgba(120, 52, 40, 0.8));
   border: 1px solid rgba(255, 255, 255, 0.15);
   box-shadow: inset 0 0 36px rgba(0, 0, 0, 0.4);
 }
 .sky.end-sky { height: 148px; max-width: 860px; margin: 0 auto 16px; }
+/* In the tall results sky the lanterns fly a size smaller, so two rows of them — bodies
+   and word labels alike — clear each other instead of stacking into one glow. */
+.sky.end-sky .lantern { width: 36px; height: 43px; }
+.sky.end-sky .lantern.golden { width: 46px; height: 55px; }
+.sky.end-sky .lantern-word { font-size: 8.5px; }
 .lantern {
   position: absolute;
   width: 42px;
@@ -456,7 +500,7 @@ body.staged .chain-word { animation: none; }
 .lantern.dimmed { filter: saturate(0.22) brightness(0.48); box-shadow: none; }
 .lantern-word {
   position: absolute;
-  top: calc(100% + 6px);
+  top: calc(100% + 4px);
   left: 50%;
   transform: translateX(-50%);
   font-size: 9px;
@@ -504,14 +548,14 @@ body.staged .lantern { animation: none; }
 @keyframes rain-fall { from { background-position: 0 -12px; } to { background-position: -4px 12px; } }
 body.staged .rain-cloud, body.staged .rain-cloud::after { animation: none; }
 
-.prompt-row { margin: 12px 0 8px; }
+.prompt-row { margin: 9px 0 6px; }
 .need { display: flex; align-items: center; gap: 14px; }
 .need-label { font-size: 13px; letter-spacing: 2px; font-weight: 800; color: var(--muted); max-width: 150px; }
 .need-tile {
-  font-size: 40px;
+  font-size: 36px;
   font-weight: 900;
-  width: 62px;
-  height: 62px;
+  width: 56px;
+  height: 56px;
   display: grid;
   place-items: center;
   border-radius: 14px;
@@ -521,12 +565,48 @@ body.staged .rain-cloud, body.staged .rain-cloud::after { animation: none; }
 }
 .need-word { font-size: 17px; color: var(--muted); }
 .need-word b { color: var(--paper); letter-spacing: 1px; }
+/* While a rescue letter rules, the need tile turns lantern-teal and grows a little
+   keeper's badge, so the swapped demand never looks like the chain's own last letter. */
+.need-tile.rescued {
+  color: #06382e;
+  background: linear-gradient(180deg, #a7f3d0, #34d399 55%, #0d9668);
+  box-shadow: 0 5px 0 #065f46, 0 10px 18px rgba(0, 0, 0, 0.4), 0 0 22px rgba(52, 211, 153, 0.55), inset 0 1px 0 #ecfdf5;
+}
+.need-tile.rescued::after {
+  content: "🪔";
+  position: absolute;
+  top: -11px;
+  right: -9px;
+  font-size: 19px;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.5));
+}
+.need-tile { position: relative; }
+/* The RELIGHT button: a small wooden pill that sits beside the need tile, always telling
+   the player whether their one letter-swap is ready, working, or spent. */
+.btn-rescue {
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  margin-left: auto;
+  padding: 9px 15px;
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--wood-ink);
+  background: linear-gradient(180deg, var(--wood-a), var(--wood-b));
+  border: 1px solid var(--wood-edge);
+  box-shadow: 0 4px 0 var(--wood-edge), 0 8px 14px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 238, 194, 0.45);
+  transition: filter 0.15s ease, transform 0.06s ease;
+}
+.btn-rescue:hover:not(:disabled) { filter: brightness(1.12); }
+.btn-rescue:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 var(--wood-edge), 0 4px 8px rgba(0, 0, 0, 0.35); }
+.btn-rescue:disabled { opacity: 0.55; cursor: default; filter: saturate(0.5); }
 
 #entry-form { display: flex; gap: 12px; }
 #entry-input {
   flex: 1;
   font: inherit;
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 800;
   letter-spacing: 2px;
   text-transform: uppercase;
@@ -534,7 +614,7 @@ body.staged .rain-cloud, body.staged .rain-cloud::after { animation: none; }
   background: rgba(0, 0, 0, 0.35);
   border: 2px solid var(--panel-edge);
   border-radius: 12px;
-  padding: 12px 16px;
+  padding: 10px 14px;
   outline: none;
 }
 #entry-input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(255, 201, 60, 0.25); }
@@ -544,13 +624,13 @@ body.staged .rain-cloud, body.staged .rain-cloud::after { animation: none; }
 
 .feedback {
   position: relative;
-  margin-top: 12px;
-  min-height: 50px;
+  margin-top: 10px;
+  min-height: 44px;
   display: flex;
   align-items: center;
-  padding: 10px 16px;
+  padding: 9px 16px;
   border-radius: 12px;
-  font-size: 17.5px;
+  font-size: 16.5px;
   line-height: 1.4;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -578,15 +658,46 @@ body.staged .rain-cloud, body.staged .rain-cloud::after { animation: none; }
   0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
   100% { transform: translate(var(--dx), var(--dy)) rotate(200deg) scale(0.3); opacity: 0; }
 }
+/* The points a link just earned, floating up off the banner and fading as they rise. */
+.score-float {
+  position: absolute;
+  right: 22px;
+  top: 6px;
+  font-size: 25px;
+  font-weight: 900;
+  color: var(--gold);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45), 0 0 14px rgba(255, 201, 60, 0.75);
+  pointer-events: none;
+  animation: float-up 1.1s ease-out forwards;
+}
+@keyframes float-up {
+  0% { transform: translateY(8px) scale(0.7); opacity: 0; }
+  18% { transform: translateY(0) scale(1.12); opacity: 1; }
+  100% { transform: translateY(-34px) scale(1); opacity: 0; }
+}
+/* The hint bar: a dashed gold lifeline under the verdict banner, there only while the
+   player is stuck, naming real words that fit so a stall never becomes a standstill. */
+.hint {
+  margin-top: 8px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--paper);
+  background: rgba(255, 201, 60, 0.09);
+  border: 1.5px dashed rgba(255, 201, 60, 0.65);
+  animation: pop 0.25s ease;
+}
+.hint b { color: var(--gold); letter-spacing: 0.6px; }
 
-.best-word-line { margin: 12px 0 0; font-size: 15px; color: var(--muted); }
+.best-word-line { margin: 8px 0 0; font-size: 15px; color: var(--muted); }
 .best-word-line b { color: var(--gold); }
 
 /* ---------- side cards ---------- */
-.play-side { display: flex; flex-direction: column; gap: 16px; }
+.play-side { display: flex; flex-direction: column; gap: 12px; }
 .letter-card {
   border-radius: 16px;
-  padding: 12px 14px 10px;
+  padding: 10px 12px 8px;
   text-align: center;
   border: 1px solid var(--panel-edge);
   background: var(--panel);
@@ -599,10 +710,10 @@ body.staged .rain-cloud, body.staged .rain-cloud::after { animation: none; }
 .rust-card .letter-card-head { color: var(--rust); }
 .letter-tile {
   position: relative;
-  font-size: 48px;
+  font-size: 42px;
   font-weight: 900;
-  width: 72px;
-  height: 72px;
+  width: 64px;
+  height: 64px;
   margin: 0 auto 6px;
   display: grid;
   place-items: center;
@@ -634,20 +745,29 @@ body.staged .gold-tile::after { animation: none; }
 .letter-card p { margin: 0; font-size: 14.5px; color: var(--muted); line-height: 1.4; }
 .letter-card p b { color: var(--paper); }
 
-.mini-rules { padding: 13px 16px 9px; font-size: 14px; }
+.mini-rules { padding: 11px 14px 7px; font-size: 13.5px; }
 .mini-rules b { letter-spacing: 1.5px; }
 .mini-rules ul { margin: 7px 0 4px; padding-left: 18px; color: var(--muted); line-height: 1.45; }
 .mini-rules ul b { color: var(--gold); letter-spacing: 0; }
 
 /* ---------- end screen ---------- */
-#screen-end { text-align: center; padding-top: 10px; }
-.end-title { font-family: Georgia, serif; font-size: 46px; margin: 0 0 4px; letter-spacing: 2px; }
-.end-sub { color: var(--muted); font-size: 18px; margin: 0 0 12px; }
-.end-panel { max-width: 860px; margin: 0 auto; padding: 18px 26px; text-align: left; }
-.end-score-row { display: flex; gap: 60px; margin-bottom: 14px; }
-.end-score { font-size: 64px; font-weight: 900; line-height: 1; }
-.end-score.small { font-size: 40px; color: var(--paper); padding-top: 12px; }
-.end-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+#screen-end { text-align: center; padding-top: 4px; }
+.end-title { font-family: Georgia, serif; font-size: 42px; margin: 0 0 4px; letter-spacing: 2px; }
+.end-sub { color: var(--muted); font-size: 18px; margin: 0 0 6px; }
+/* The festival rank the round earned, graded by how many lanterns the player lit. */
+.end-rank {
+  margin: 0 0 12px;
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  color: var(--gold);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.4), 0 0 18px rgba(255, 201, 60, 0.45);
+}
+.end-panel { max-width: 860px; margin: 0 auto; padding: 14px 24px; text-align: left; }
+.end-score-row { display: flex; gap: 60px; margin-bottom: 12px; }
+.end-score { font-size: 56px; font-weight: 900; line-height: 1; }
+.end-score.small { font-size: 36px; color: var(--paper); padding-top: 10px; }
+.end-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 12px; }
 .end-stat {
   background: rgba(0, 0, 0, 0.25);
   border: 1px solid rgba(255, 255, 255, 0.09);
@@ -658,7 +778,7 @@ body.staged .gold-tile::after { animation: none; }
   gap: 4px;
 }
 .end-stat b { font-size: 19px; }
-.end-chain { max-height: none; margin-bottom: 18px; }
+.end-chain { max-height: none; margin-bottom: 14px; }
 .end-panel .btn { display: block; margin: 0 auto; }
 
 #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

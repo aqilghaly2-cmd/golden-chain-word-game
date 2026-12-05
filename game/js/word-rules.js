@@ -1,7 +1,7 @@
 // The rules of Golden Chain, as pure functions: given the round state and the word a player
 // typed, decide whether it links, and if it does, exactly what it scores. No DOM in here —
 // chain-game.js runs the round, feedback.js shows the verdicts this file computes.
-import { isWord } from './dictionary.js';
+import { ALL_WORDS, isWord } from './dictionary.js';
 
 /** Words shorter than this never link, however good they are. */
 export const MIN_WORD_LENGTH = 3;
@@ -27,6 +27,80 @@ export function scoreWord(word, streak, goldenLetter) {
 }
 
 /**
+ * The letter the next word must start with. Normally the last letter of the chain's last
+ * word — but a rescue (the player's one RELIGHT, or the game's own dead-end rescue) parks
+ * a `rescueLetter` on the round, and until the next link lands, that letter rules instead.
+ */
+export function neededLetter(round) {
+  if (round.rescueLetter) return round.rescueLetter;
+  return round.chain[round.chain.length - 1].slice(-1);
+}
+
+/**
+ * Every word that could legally follow the chain right now: starts with the needed letter,
+ * dodges the rust letter, and is not already used. The fairness machinery below — stall
+ * hints, dead-end detection, kind letter rotation — is all built on this one scan.
+ */
+export function followWords(round) {
+  const need = neededLetter(round);
+  return ALL_WORDS.filter(
+    (word) => word[0] === need && !word.includes(round.rustLetter) && !round.used.has(word),
+  );
+}
+
+/** How many words could legally follow right now: zero means the chain is at a dead end. */
+export function countFollowWords(round) {
+  return followWords(round).length;
+}
+
+/**
+ * Up to `limit` suggestions for a stuck player, best first: a word holding the golden
+ * letter beats a plain one, and among equals the word nearest the eight-letter sweet
+ * spot wins — long enough to score, short enough to type in a hurry — so the hint
+ * quietly teaches the scoring as it rescues the chain.
+ */
+export function suggestFollowWords(round, limit = 3) {
+  return followWords(round)
+    .sort((a, b) => {
+      const golden = Number(b.includes(round.goldenLetter)) - Number(a.includes(round.goldenLetter));
+      if (golden !== 0) return golden;
+      const sweet = Math.abs(a.length - 8) - Math.abs(b.length - 8);
+      return sweet !== 0 ? sweet : b.length - a.length;
+    })
+    .slice(0, limit);
+}
+
+/**
+ * How many follow words a letter would have if it were the needed letter under a given
+ * rust letter: the yardstick the letter rotation and the rescues are measured with.
+ */
+export function countFollowWordsFor(round, letter, rustLetter) {
+  let count = 0;
+  for (const word of ALL_WORDS) {
+    if (word[0] === letter && !word.includes(rustLetter) && !round.used.has(word)) count += 1;
+  }
+  return count;
+}
+
+/**
+ * The kindest letter to rescue a chain with: the one (never the letter already needed)
+ * with the most legal follow words under the rust letter now in force.
+ */
+export function chooseRescueLetter(round) {
+  let best = null;
+  let bestCount = -1;
+  for (const letter of 'abcdefghijklmnopqrstuvwxyz') {
+    if (letter === neededLetter(round)) continue;
+    const count = countFollowWordsFor(round, letter, round.rustLetter);
+    if (count > bestCount) {
+      best = letter;
+      bestCount = count;
+    }
+  }
+  return best;
+}
+
+/**
  * Judge one typed word against the round. `round` carries the chain so far (`chain`, whose
  * last word sets the required first letter), the `used` set, and the `goldenLetter` and
  * `rustLetter` in force. Returns { ok: true, ...scoreWord } for a link, or
@@ -34,7 +108,7 @@ export function scoreWord(word, streak, goldenLetter) {
  */
 export function validateWord(round, rawWord) {
   const word = rawWord.trim().toLowerCase();
-  const need = round.chain[round.chain.length - 1].slice(-1);
+  const need = neededLetter(round);
   if (word.length < MIN_WORD_LENGTH) {
     return { ok: false, reason: 'short', message: `"${word.toUpperCase()}" is too short — words need at least ${MIN_WORD_LENGTH} letters.` };
   }

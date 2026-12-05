@@ -221,10 +221,27 @@ rot rotate rotten rough round route rove row royal rub rubric ruby rude rug rule
 rural rush rust rustic rye
 `;
 
+/* A fairness supplement, added after the chain graph was mapped letter by letter: the
+   first three lists run thin on words starting with X, Z, J, Q, U, V, Y and K, so a chain
+   that landed on one of those letters could starve through no fault of the player. These
+   are all common English words, rich in the same friendly endings, and they give every
+   letter of the alphabet a playable bench of answers. */
+export const WORD_LIST_BONUS = `
+xenon xray zoom zipper zigzag zodiac zombie joyful janitor quiz quiver quince utensil
+urgent utopia violet violin voyage velvet vendor vinegar yearn yeast yonder yoga kayak
+kidney kindle kernel igloo iguana idol itch ivory ivy badger bamboo banjo basil beacon
+beaver bishop bison blizzard bonfire bronze falcon fiddle fjord flannel fossil fountain
+fudge fungus waffle walrus warrior weasel wizard oboe omelet opal origami gazelle glacier
+goblet gondola gorilla gospel rainbow
+`;
+
 /** Every word the game accepts, as a set for fast lookup. */
 export const WORD_SET = new Set(
-  `${WORD_LIST_TEXT} ${WORD_LIST_MORE} ${WORD_LIST_FINAL}`.split(/\s+/).filter(Boolean),
+  `${WORD_LIST_TEXT} ${WORD_LIST_MORE} ${WORD_LIST_FINAL} ${WORD_LIST_BONUS}`.split(/\s+/).filter(Boolean),
 );
+
+/** Every accepted word, as one array: the chain-graph helpers in word-rules.js walk it. */
+export const ALL_WORDS = [...WORD_SET];
 
 /** Words a round can start from: common, friendly, and ending in chain-friendly letters. */
 export const STARTER_WORDS = [

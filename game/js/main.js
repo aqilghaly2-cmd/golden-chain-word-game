@@ -14,6 +14,7 @@ const els = {
   score: document.getElementById('hud-score'),
   streak: document.getElementById('hud-streak'),
   streakCount: document.getElementById('hud-streak-count'),
+  pips: document.getElementById('hud-pips'),
   chain: document.getElementById('chain'),
   goldenLetter: document.getElementById('golden-letter'),
   rustLetter: document.getElementById('rust-letter'),
@@ -22,10 +23,13 @@ const els = {
   wordsCount: document.getElementById('stat-words'),
   bestWord: document.getElementById('stat-best'),
   feedback: document.getElementById('feedback'),
+  hint: document.getElementById('hint'),
+  rescueBtn: document.getElementById('btn-rescue'),
   input: document.getElementById('entry-input'),
   sky: document.getElementById('sky'),
   endSky: document.getElementById('end-sky'),
   endScore: document.getElementById('end-score'),
+  endRank: document.getElementById('end-rank'),
   endBest: document.getElementById('end-best'),
   endWords: document.getElementById('end-words'),
   endLongest: document.getElementById('end-longest'),
@@ -41,6 +45,9 @@ const shot = params.get('shot');
 const seedParam = Number.parseInt(params.get('seed') ?? '', 10);
 const seed = Number.isInteger(seedParam) ? seedParam : Math.floor(Math.random() * 4294967296);
 const game = createChainGame(els, sound, seed);
+// A handle for the entry's own end-to-end test, which drives whole rounds through the
+// same public moves a player's keyboard makes.
+window.__game = game;
 
 function readBest() {
   try {
@@ -54,9 +61,12 @@ function readBest() {
 function stagePlayScene() {
   game.stageRound('planet');
   game.setLetters('a', 's');
-  for (const word of ['tiger', 'rabbit', 'turtle', 'elephant']) game.submitWord(word);
+  for (const word of ['tiger', 'rabbit', 'turtle', 'elephant', 'tulip']) game.submitWord(word);
+  // The player stalls here, so the hint bar is open with real words that fit — the same
+  // lifeline a stuck player gets in live play, on show for the screenshot.
+  game.stageHint();
   game.state.playing = false;
-  game.setTimeLeft(47);
+  game.setTimeLeft(38);
 }
 
 /** A rust rejection, staged: a good chain, then one word that steps on the rust letter. */
@@ -70,11 +80,11 @@ function stageRustScene() {
   game.setTimeLeft(31);
 }
 
-/** A finished round: ten links played for real, then the results screen. */
+/** A finished round: thirteen links played for real, then the results screen. */
 function stageEndScene() {
   game.stageRound('rocket');
   game.setLetters('a', 's');
-  const words = ['tulip', 'panda', 'apple', 'eagle', 'egg', 'giraffe', 'elephant', 'tiger', 'rabbit', 'turtle'];
+  const words = ['tulip', 'panda', 'apple', 'eagle', 'egg', 'giraffe', 'elephant', 'tiger', 'rabbit', 'turtle', 'engine', 'elder', 'rainbow'];
   for (const word of words) game.submitWord(word);
   game.finishRound();
 }
@@ -105,6 +115,9 @@ function runGame() {
   document.getElementById('entry-form').addEventListener('submit', (event) => {
     event.preventDefault();
     game.submitWord();
+  });
+  document.getElementById('btn-rescue').addEventListener('click', () => {
+    if (game.useRescue()) status.textContent = 'RELIGHT spent: the keeper swapped your letter.';
   });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Enter' && game.state.screen !== 'play') start();

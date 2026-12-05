@@ -16,6 +16,9 @@
   <div class="scene-orb orb-a"></div>
   <div class="scene-orb orb-b"></div>
   <div class="scene-orb orb-c"></div>
+  <div class="scene-orb orb-d"></div>
+  <div class="scene-orb orb-e"></div>
+  <div class="scene-orb orb-f"></div>
   <div class="scene-embers"></div>
   <div class="scene-water"></div>
 </div>
@@ -23,6 +26,7 @@
 
   <!-- TITLE + HOW TO PLAY -->
   <section id="screen-title" class="screen">
+    <div class="festoon" aria-hidden="true"></div>
     <div class="logo" aria-hidden="true">
       <div class="logo-chain">GOLDEN</div>
       <div class="logo-chain gold-text">CHAIN</div>
@@ -45,6 +49,9 @@
           It changes every 15 seconds too — check before you play.</li>
         <li><b>RULES OF THE CHAIN.</b> Real English words of 3+ letters, each used only once. The clock runs
           for <b>90 seconds</b> — the longest, richest chain wins.</li>
+        <li><b>NEVER STRANDED.</b> Stall for five seconds and a <b>hint bar</b> offers real words that fit.
+          Once a round you may spend your <b>🪔 RELIGHT</b> to swap the letter you must start with — and if a
+          word ever ends in a letter nothing can follow, a festival breeze swaps it for free.</li>
       </ol>
       <p class="controls"><b>CONTROLS:</b> type a word and press <b>ENTER</b> (or click <b>LINK IT</b>).
         That is all — your keyboard is the controller.</p>
@@ -69,6 +76,7 @@
       <div class="hud-item">
         <span class="hud-label">STREAK</span>
         <span class="hud-value"><span id="hud-streak-count">0</span> links · <span id="hud-streak" class="gold-text">×1</span></span>
+        <span id="hud-pips" class="pips" title="Links toward the next streak multiplier">○○○</span>
       </div>
       <div class="hud-item hud-logo">GOLDEN CHAIN</div>
     </header>
@@ -88,6 +96,7 @@
             <span class="need-label">NEXT WORD MUST START WITH</span>
             <span id="need-letter" class="need-tile">E</span>
             <span class="need-word">after <b id="need-word">PLANET</b></span>
+            <button id="btn-rescue" class="btn-rescue" type="button">🪔 RELIGHT — SWAP MY LETTER (1 LEFT)</button>
           </div>
         </div>
 
@@ -98,6 +107,8 @@
         </form>
 
         <div id="feedback" class="feedback" role="status"></div>
+
+        <div id="hint" class="hint hidden" role="status"></div>
 
         <p class="best-word-line">Best word this round: <b id="stat-best">—</b></p>
       </div>
@@ -120,6 +131,7 @@
             <li>Score = word length × streak multiplier.</li>
             <li>Every 3 links raise the multiplier, up to ×5.</li>
             <li>Long words ending in E, T, N, R or Y keep the chain alive.</li>
+            <li>Stuck? The <b>hint bar</b> offers words that fit — and your <b>🪔 RELIGHT</b> swaps your letter once.</li>
           </ul>
         </div>
       </aside>
@@ -130,6 +142,7 @@
   <section id="screen-end" class="screen hidden">
     <h1 class="end-title">⏱ TIME UP!</h1>
     <p class="end-sub">The festival ends — here is the sky you lit, and what you forged:</p>
+    <p id="end-rank" class="end-rank"></p>
     <div id="end-sky" class="sky end-sky" aria-label="The sky full of your lanterns"></div>
     <div class="panel end-panel">
       <div class="end-score-row">

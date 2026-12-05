@@ -63,6 +63,12 @@ export function createSoundEngine() {
       note(440, 0, 0.07, 'sine', 0.07);
       note(587.33, 0.06, 0.09, 'sine', 0.07);
     },
+    /** The RELIGHT rescue is spent: a warm bell, the sound of a lantern being re-lit. */
+    rescue() {
+      note(880, 0, 0.16, 'sine', 0.1);
+      note(1318.51, 0.02, 0.22, 'sine', 0.05);
+      note(1760, 0.05, 0.18, 'sine', 0.04);
+    },
     /** One second left on the clock, in the final ten. */
     tick() {
       note(1046.5, 0, 0.05, 'sine', 0.06);
